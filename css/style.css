@@ -1,0 +1,911 @@
+/* 全体のリセット */
+ @charset "UTF-8";
+html{
+    font-size:100%;/*ユーザー設定の文字サイズを正しく反映*/
+}
+*{
+    box-sizing: border-box;/*パディングとボーダーを含めて要素の幅と高さを計算*/
+}
+img{
+    max-width:100%;/*画像が親要素からはみ出すのを防ぐ*/
+    height: auto;/*画像の縦横比を維持*/
+}
+
+body{
+    background-color:#fff;
+    margin:0;
+    padding:0;
+    padding-top:140px; /* header が fixed の場合に内容が重ならないように調整 */
+    /* 全体を明朝体にする（日本語明朝の候補） */
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", "游明朝体", serif;
+}
+
+/* ヒーロー上のテキスト（タイトルとサブタイトルだけゴシックにする） */
+.hero-overlay h1,
+.hero-overlay .subtitle {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", Arial, sans-serif;
+}
+header{
+    width:100%;
+    background-color:#fff;
+    display:flex;
+    justify-content:space-between; 
+    padding:0 2%;
+    align-items:center;
+    position:fixed; 
+    top:0;  /*ヘッダーの位置を固定（上0）*/
+    left:0; /*ヘッダーの位置を左固定（左０）*/
+    z-index:10000; /* 追加: ヘッダーを最前面に表示 */
+}
+
+/* ナビゲーションを横並びにする */
+.nav-list {
+  display: flex;
+  gap: 50px; /* アイテム間の間隔 */
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list li a {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  padding: 12px 8px;
+}
+
+/* ロゴ部分 */
+.logo img {
+  height: 121px; /* ロゴ画像の高さを調整 */
+}
+
+/* メニュー部分 */
+.menu ul {
+  display: flex; /* 横並びにする */
+  margin-left: 50px; /* メニュー間のスペース */
+}
+
+.nav-menu a:hover {
+  color: gray; /* ホバー時の色変更 */
+}
+
+/* ヒーローセクション（背景画像を中央でカバー） */
+.hero {
+  width: 100%;
+  background-image: url('../img/mainbg.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30vh; /* 必要に応じて調整 */
+  box-sizing: border-box;
+  padding: 5vh 0; /* 上下の余白を同じにして常に均等にする */
+}
+
+
+/* ヒーロー上のテキスト */
+.hero-overlay {
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  padding: 0 16px;
+}
+.hero-overlay h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 48px);
+  line-height: 1.1;
+}
+.hero-overlay .subtitle {
+  margin-top: 30px;
+  margin-bottom: 0;
+  /* 最小 18px、推奨はビューポートに応じて 2.2vw、最大 約28px（約21pt） */
+  font-size: clamp(21px, 2.2vw, 40px);
+}
+
+/* 誤って小さめに設定されていたスクロールオフセットをヘッダー高さに合わせる */
+#about, #course, #news ,#access ,#contact {
+  scroll-margin-top: 140px; /* header の固定高さ (body padding-top と合わせる) */
+}
+/* ABOUTセクション全体のオフセット（固定ヘッダー対応） */
+#about {
+  padding: 60px 2% 40px; /* 上60px、左右2% */
+  scroll-margin-top: 140px; /* 固定ヘッダー分のスクロールオフセット */
+  background: #fff;
+}
+
+/* コンテナ幅調整（任意） */
+#about .container {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center; /* ABOUT セクションを中央揃えに */
+}
+
+/* ABOUT タイトル（黄色・24px） */
+.about-title {
+  margin: 0;
+  color: #FFD400;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 30pxあけて、チーズアカデミーについて（黒 18px） */
+.about-subtitle {
+  margin-top: 30px;
+  margin-bottom: 0;
+  color: #000;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* 60pxあけて、説明（黒 16px） */
+.about-lead {
+  margin-top: 60px;
+  margin-bottom: 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* 40pxあけて、追加テキスト（黒 16px） */
+.about-text_1 {
+  margin-top: 40px;
+  color: #000;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.about-text_2 {
+  margin-top: 40px;
+  color: #000;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.about-text_3 {
+  margin-top: 40px;
+  color: #000;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ABOUT ギャラリー：about-text_3 から 80px の余白を空けて
+   CSSでスライドショーを実現 */
+.about-gallery {
+  margin-top: 80px; /* 指定の余白 */
+  position: relative; /* スライド画像を絶対配置するため */
+  width: 100%;
+  max-width: 800px; /* コンテナに合わせて必要なら調整 */
+  height: 360px; /* スライドの高さ（画像は cover でフィット） */
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+
+/* 各スライド画像は重ねて配置し、アニメーションで切替える */
+.about-gallery img {
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0; */
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 画像の縦横比を保ちながら切り抜く */
+  display: block;
+  opacity: 0; /* 初期は非表示 */
+  animation-name: gallery-slide;
+  animation-duration: 8s; /* 4枚 × 2s = 8s のループ */
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+/* スライドごとに開始位置をずらす（1枚あたり1秒分ずらす） */
+.about-gallery img:nth-child(1) { animation-delay: 0s; }
+.about-gallery img:nth-child(2) { animation-delay: -2s; }
+.about-gallery img:nth-child(3) { animation-delay: -4s; }
+.about-gallery img:nth-child(4) { animation-delay: -6s; }
+
+/* 1枚あたり 25% (4分の1) を表示領域にする */
+@keyframes gallery-slide {
+  0%   { opacity: 1; }
+  25%  { opacity: 1; }
+  26%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 小さい画面では高さを小さくして縦の見切れを抑える */
+@media (max-width: 700px) {
+  .about-gallery {
+    height: 200px;
+  }
+}
+
+.course-section {
+  margin-top: 80px; /* about-gallery から 80px あける */
+  padding: 0 16px;
+  text-align: center; /* セクション内を中央寄せ */
+}
+
+.course-section .container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.course-title {
+  font-size: 24pt; /* 24pt */
+  color: #000;     /* 黒字 */
+  margin: 0;
+}
+
+.course-lead {
+  margin-top: 30px; /* タイトルから 30px あける */
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 60px; /* 下に 60px の余白を追加 */
+}
+
+
+.about-feature_1 {
+  max-width: 1540px; /* about-gallery と同じ最大幅に合わせる */
+  margin:0 auto; /* 中央寄せして左右の位置を揃える */
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: nowrap;
+}
+
+/* 画像側：幅を固定比率にして大きくなりすぎないように */
+.about-feature_1 .feature-image_1 {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+.about-feature_1 .feature-image_1 img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+/* タイトル（黒・強調） */
+.feature-title_1 {
+  color: #000;
+  font-weight: 700;
+  margin: 0 0 40px 0; 
+  font-size: 1.1rem; /* 必要に応じて調整 */
+}
+
+/* テキスト側：画像の高さに合わせて中央寄せ */
+.about-feature_1 .feature-text_1 {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 説明文の上下余白を確保（必要に応じて値を調整） */
+.about-feature_1 .feature-text_1 p,
+.about-feature_1 .feature-text_1 .feature-desc {
+  margin: 0;            /* 親 flex の gap を使うため個別の上下マージンは 0 にする */
+  line-height: 1.8;
+}
+
+/* 右側に画像、左側にタイトルと説明文のレイアウト（about-feature_2） */
+.about-feature_2 {
+  max-width: 1540px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 50px; /* 画像との間隔は gap で統一 */
+  flex-wrap: nowrap;
+  justify-content: flex-end;         /* 子要素を右端に寄せる */
+}
+
+
+.about-feature_2 .feature-text_2 {
+  flex: 0 1 auto;                    /* 幅を内容に合わせる（伸びない） */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;             /* テキスト塊を右端に寄せる */
+  padding: 20px 0 20px 20px;         /* 右0で gap=50px を厳守 */
+  margin-right: 0;
+  gap: 16px;
+}
+
+.feature-title_2 {
+  display: none;                     /* タイトル要素は使わないので非表示 */
+}
+
+.about-feature_2 .feature-desc {
+  margin: 0;
+  line-height: 1.8;
+  color: #000;
+  align-self: auto;
+  width: min(36rem, 100%);           /* タイトルと本文を同一幅に */
+  text-align: left;
+}
+
+/* 説明文内タイトル（強調＋下に40px余白） */
+.about-feature_2 .feature-desc .feature-title_2,
+.about-feature_2 .feature-desc > strong:first-child {
+  display: block;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 0 40px 0;
+}
+
+/* 画像は右側に表示 */
+.about-feature_2 .feature-image_2 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  order: 2;                          /* 画像を必ず右側に配置 */
+}
+.about-feature_2 .feature-image_2 img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+    /* NEWS セクションスタイル（ABOUT と同じ黄色を想定） */
+    .news-section {
+      margin-top: 60px;
+      padding: 60px 0;
+      text-align: center;
+      color: #000; /* セクション内のテキストは黒を既定に（画像がないときの alt 表示色対策） */
+    }
+
+    /* NEWS タイトル（必要なら色をここで変更してください） */
+    .news-title {
+      color: #f6e28b; 
+      margin-top: 30px;
+      margin-bottom: 60px;
+      font-size: 24px;
+      display: inline-block;
+    }
+
+    .news-cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px; /* カード間を 30px 開ける */
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .news-card {
+      width: 300px;
+      box-sizing: border-box;
+      text-align: left;
+      background: transparent;
+      transition: transform .22s ease, box-shadow .22s ease;
+      cursor: pointer;
+      padding-bottom: 10px;
+    }
+
+    /* ホバー範囲をカード全体にする（画像・日付・説明すべてに効果） */
+    .news-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+    .news-card:hover .news_img {
+      transform: scale(1.05);
+    }
+    .news-card:hover .news-date,
+    .news-card:hover .news-desc {
+      color: #111;
+    }
+
+    .news_img {
+      width: 300px; /* 画像幅 300px */
+      display: block;
+      margin: 0 auto 30px; /* 画像の下側に 30px 空ける */
+      transition: transform .25s ease;
+      background: transparent;
+    }
+
+    .news-date {
+      margin: 0 0 24px 0; /* 日付と説明の間を 24px 開ける */
+      color: #000;
+      font-weight: 500;
+    }
+
+    .news-desc {
+      width: 300px; /* 画像幅に揃える */
+      box-sizing: border-box;     /* パディングを幅に含める */
+      color: #000;
+      font-size: 14px; /* 14px に調整 */
+      margin: 0 auto;
+      line-height: 1.6;
+      white-space: normal;      /* nowrap にするとはみ出すので通常は normal を推奨 */
+      word-break: keep-all;     /* 日本語の語中改行を抑止 */
+      overflow-wrap: break-word;  /* 長い英単語は適切に折り返す */
+    }
+
+  .more {
+   margin-top: 60px; /* NEWS から 60px 開けて Access に移行 */
+   font-size: 24px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+  }
+
+  .btn-more {
+   width: 300px;
+   height: 60px;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   background: #ffd61a;
+   color: #fff;
+   font-size: 18px;
+   font-weight: 700;
+   text-decoration: none;
+   border-radius: 6px;
+   box-shadow: none;
+   transition: transform .18s ease, box-shadow .18s ease;
+   cursor: pointer;
+  }
+
+.btn-more:hover,
+.btn-more:focus {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+  text-decoration: none;
+  outline: none;
+}
+
+/* --- 追加: Access セクション 幅とレイアウト --- */
+.access-section {
+  margin-top: 60px; /* 上から60pxあける（News との間隔） */
+  padding: 60px 0;
+  text-align: center;
+  color: #000;
+  background: azure;
+}
+
+.access-section .container {
+  max-width: 1540px; /* COURSE セクションと同じ幅 */
+  margin: 0 auto;
+  text-align: center;   /* セクションの見出しは中央寄せ */
+}
+
+.access-title {
+  margin: 0;
+  color: #000;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 会社情報タイトル上の余白（上30pxで中央寄せ） */
+.access-subtitle {
+  margin-top: 30px;
+  text-align: center;
+}
+
+/* マップ、上に60px余白 */
+.access-map {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* 追加: 埋め込み地図要素を相対配置 */
+  z-index: 0;          /* 追加: ヘッダーより下に表示 */
+}
+/* access-info を中央配置し、左右カラムを隙間なく並べる */
+.access-info {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin-top: 60px;      /* マップからの間隔 */
+  max-width: 600px;      /* access-info 全体の横幅（調整可） */
+  margin-left: auto;     /* 横センタリング */
+  margin-right: auto;
+  padding: 0 16px;       /* 余白調整 */
+  box-sizing: border-box;
+  transform: translateX(100px); /* ここでセンタリングを右にずらす（必要に応じて値を変更） */
+}
+
+/*  */
+.access-info-title {
+  flex: 0 0 110px;
+  text-align: left;
+  padding-right: 8px;
+}
+
+/* 右カラムは残り幅を使う */
+.access-info-detail {
+  flex: 1 1 auto;
+  max-width: 400px;
+  text-align: left;
+  padding-left: 8px;
+}
+
+/* 各項目の縦間隔を30pxに */
+.access-info-title p,
+.access-info-detail p {
+  margin: 0 0 30px 0;
+  line-height: 1.4;
+}
+
+.contact-title {
+  margin-top: 60px; /* 60pxあけてセンタリング */
+  font-size: 24px;
+  text-align: center;
+}
+
+.contact-lead {
+  margin-top: 30px; /* 30pxあけてセンタリング */
+  text-align: center;
+}
+
+.contact-text_1 {
+  margin-top: 60px; /* 60pxあけてセンタリング */
+  text-align: center;
+}
+
+.contact-text_2 {
+  margin-top: 30px; /* 30pxあけてセンタリング */
+  text-align: center;
+}
+
+.contact-answer-form {
+  margin-top: 70px; /* 70pxあけてセンタリング */
+  text-align: center;
+}
+
+/* フォームの左右レイアウト（ラベル左、入力右） */
+/* 表形式（罫線あり）に変更 */
+.contact-form {
+  max-width: 768px;
+  margin: 0 auto;
+  overflow: hidden;              /* 角丸と罫線の見切れを防ぐ */
+  box-sizing: border-box;
+}
+
+
+.contact-form .contact-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.contact-form .contact-table td.label {
+  width: 240px; /* 固定ラベル幅 */
+  padding: 12px 16px;
+  vertical-align: middle;
+  text-align: left;
+  font-weight: 500;
+  border-top: 1px solid #bfbfbf;
+  border-bottom: 1px solid #bfbfbf;
+  background: transparent;
+}
+.contact-form .contact-table td.control {
+  padding: 12px 16px;
+  border-top: 1px solid #bfbfbf;
+  border-bottom: 1px solid #bfbfbf;
+  border-left: 1px solid #bfbfbf; /* 縦の罫線（ラベルとの境界） */
+  background: transparent;
+  vertical-align: middle; /* デフォルトで中央寄せ */
+  text-align: left; /* 入力項目を左寄せ */
+}
+
+/* メッセージ行やチェックボックス群は上寄せにする */
+.contact-form .contact-table tr.form-row-form-message td.control,
+.contact-form .contact-table tr.form-row-reason-apply td.control {
+  vertical-align: top;
+  padding-top: 8px;
+}
+
+/* reason_apply のラベルセルも上寄せにする */
+.contact-form .contact-table tr.form-row-reason-apply td.label {
+  vertical-align: top;
+  padding-top: 8px;
+}
+
+/* message のラベルセルも上寄せにする */
+.contact-form .contact-table tr.form-row-form-message td.label {
+  vertical-align: top;
+  padding-top: 8px;
+}
+
+/* セレクトはテーブルセル内で中央寄せになるように */
+.contact-form .contact-table td.control select {
+  vertical-align: middle;
+}
+
+/* ラベル列：垂直中央・右に罫線・背景色で見やすく */
+.contact-form label {
+  display: block;
+  padding: 12px 16px; /* ラベル内の余白 */
+  justify-self: start;
+  text-align: left;
+  font-weight: 500; /* ラベルを少し太字に */
+  line-height: 1.4; /* 行間を少し広げる */
+}
+
+.contact-form [class^="form-row"] > *:not(label),
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form select,
+.contact-form textarea {
+  padding: 12px 16px;
+  background: transparent; /* 入力フィールド背景を透明に */
+  box-sizing: border-box; /* パディングを幅に含める */
+}
+
+/* 入力フィールド */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form select,
+.contact-form textarea {
+  width: 80%;
+  padding: 8px 10px; /* 内側余白 */
+  border: 1px solid #bfbfbf;
+  border-radius: 0;
+  font-size: 14px;
+  box-sizing: border-box;
+  text-align: left; /* 入力内テキストを左寄せ */
+}
+
+/* メッセージはフォーム幅いっぱいにする（セル内で） */
+.contact-form .form-row label {
+  align-self: start;
+  padding-top: 8px;
+  background: transparent; /* ラベル背景を透明に */
+  border-right: 1px solid transparent; /* 罫線を透明にして見えなくする */
+}
+.contact-form .form-row textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-form .form-row__label {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.contact-form .form-row__control {
+  padding: 12px 16px;
+  border-left: 1px solid #bfbfbf;
+}
+
+.contact-form .form-row__control input,
+.contact-form .form-row__control select,
+.contact-form .form-row__control textarea {
+  width: 100%;
+  /* 上と下は8px、左は8px、右は既存の10pxを維持 */
+  padding: 8px 10px 8px 8px;
+  border: 1px solid #bfbfbf;
+  box-sizing: border-box;
+}
+
+/* mobile: stack and remove divider */
+@media (max-width: 768px) {
+  .contact-form .form-row {
+    display: block;
+  }
+  .contact-form .form-row__control {
+    border-left: none;
+    padding-left: 16px;
+  }
+  .contact-form .form-row__label {
+    padding: 8px 16px 4px;
+  }
+}
+
+
+/* チェックボックス群は入力セル内で縦並びに */
+.contact-form .checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* チェックボックス間の間隔 */
+  padding: 8px; /* チェックボックス群の内側余白 */
+  margin: 0 8px; /* チェックボックス群の余白調整 */
+}
+
+/* チェックラベルの調整 */
+.contact-form .checkbox-group label {
+  display: flex;
+  align-items: center;
+  row-gap: 8px;
+  column-gap: 32px;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left; /* チェックラベルを左寄せ */
+}
+
+/* チェックボックスのラベル内で改行させない（テキストが長い場合は横スクロールまたは省略されます） */
+.contact-form .checkbox-group label {
+  white-space: nowrap;
+}
+
+.contact-form .checkbox-group input[type="checkbox"] {
+  margin-right: 8px;
+  transform: scale(1.4); /* チェックボックスを大きくする */
+  flex-shrink: 0; /* チェックボックスが縮まらないようにする */
+}
+
+/* 送信ボタン配置（右側に寄せず中央で見せる） */
+.contact-form .form-submit {
+  margin-top: 30px;
+  grid-column: 1 / -1; /* ボタン行は全幅 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  
+}
+.contact-form .form-submit input[type="submit"] {
+  width: 200px;
+  height: 48px;
+  background: #ffd61a;
+  color: #fff;
+  border: none;
+  border-radius: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+.stalker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  /* put stalker above the header (header uses z-index:10000) */
+  z-index: 11001;
+  background-image: url('../img/car.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.65; /* 半透明 */
+  transform: translate(-50%, -50%) translate3d(0,0,0);
+  /* GPU hint and smoother motion */
+  will-change: transform;
+  transition: transform .12s ease-out; /* 少し追従をなめらかに */
+}
+/* stalker 画像選択 UI */
+.stalker-control {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 11000; /* ヘッダーより前面にしない（ヘッダーは10000） */
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(255,255,255,0.95);
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  font-size: 13px;
+}
+
+/* 隠しファイル入力を使うためのラベルをボタン風に */
+.stalker-control-btn {
+  display: inline-block;
+  background: #ffd61a;
+  color: #111;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* ファイル入力そのものは非表示にする */
+.stalker-control input[type="file"] {
+  display: none;
+}
+
+/* リセットボタン */
+#stalkerReset {
+  background: transparent;
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+/* モバイル：縦並び */
+@media (max-width: 768px) {
+  .access-info {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 100%;
+    padding: 0;
+  }
+  .access-info-title,
+  .access-info-detail {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+  .access-info-title p,
+  .access-info-detail p {
+    margin-bottom: 16px;
+  }
+}
+
+.footer {
+  margin-top: 140px; /* 送信ボタンから140px離す */
+  background: #707070; /* 背景色 */
+}
+.footer .container {
+  max-width: 1200px; /* コンテナ幅は既存の container に合わせる（必要に応じて調整） */
+  margin: 0 auto;
+}
+.footer-text {
+  padding: 30px 0; /* 上下30pxの余白 */
+  text-align: center; /* 中央寄せ */
+  margin: 0; /* p のデフォルトマージンをリセット */
+  color: #ffffff;
+}
+
+/* レスポンシブ：狭い画面では縦並びに */
+@media (max-width: 768px) {
+  .about-feature_1 {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .about-feature_1 .feature-image_1,
+  .about-feature_1 .feature-text_1 {
+    flex: none;
+    width: 100%;
+  }
+  .about-feature_1 .feature-text_1 {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 768px) {
+  .about-feature_2 {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .about-feature_2 .feature-image_2,
+  .about-feature_2 .feature-text_2 {
+    flex: none;
+    width: 100%;
+  }
+  .about-feature_2 .feature-text_2 {
+    justify-content: flex-start;
+    align-items: flex-start;        /* モバイルは左寄せ */
+  }
+  .feature-title_2,
+  .about-feature_2 .feature-desc {
+    width: 100%;                    /* モバイルは親幅いっぱい */
+  }
+}
+
+    @media (max-width: 700px) {
+      .news-cards { flex-direction: column; align-items: center; }
+      .news-card { width: 100%; max-width: 300px; text-align: center; }
+      .news-desc { width: 100%; max-width: 300px; text-align: center; }
+    }
+
+/* モバイル：縦並び */
+@media (max-width: 768px) {
+  .access-info {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 100%;
+    padding: 0;
+  }
+  .access-info-title,
+  .access-info-detail {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+  .access-info-title p,
+  .access-info-detail p {
+    margin-bottom: 16px;
+  }
+}

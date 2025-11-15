@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!-- 最初の設定は終わっています　必要な方は触ってください -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>チーズアカデミー</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- 最初の設定は終わっています　必要な方は触ってください -->
+
+<body>
+  <!-- ナビバー -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="img/header_logo.png" alt="ロゴ" />
+    </div>
+    <nav class="navbar">
+      <ul class="nav-list">
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#course">COURSE</a></li>
+        <li><a href="#news">NEWS</a></li>
+        <li><a href="#access">ACCESS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- ヒーローセクション（画像は img/mainbg.png） -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>世界を変えるチーズを作ろう</h1>
+      <p class="subtitle">チーズ職人養成学校「チーズアカデミーTOKYO」</p>
+    </div>
+  </section>
+ <!-- ABOUTセクション（ナビから遷移可能に） -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2 class="about-title">ABOUT</h2>
+      <p class="about-subtitle">チーズアカデミーについて</p>
+      <p class="about-lead">チーズアカデミーは、チーズ職人養成学校です。</p>
+      <p class="about-text_1">チーズのすばらしさを、自給自足を通じて、できるだけ多くの人に知っていただきたい。<br>
+      そして、食卓にはいつもチーズがあった、あの頃の当たり前をこの手で取り戻したいと。</p>
+      <p class="about-text_2">そんな思いから、チーズ職人養成学校「チーズアカデミーTOKYO」は歩みを始めています。</p>
+      <p class="about-text_2">卒業後、チーズ自給自足のバックアップはもちろんのこと、<br>
+      チーズ職人への就職・転職もサポートします。</p>
+     <!-- ギャラリー（about-text_3 から 80px 開けて表示） -->
+      <div class="about-gallery" aria-label="ABOUT ギャラリー">
+        <img src="img/about_01.jpg" alt="about 01">
+        <img src="img/about_02.jpg" alt="about 02">
+        <img src="img/about_03.jpg" alt="about 03">
+        <img src="img/about_04.jpg" alt="about 04">
+      </div>
+    </div>
+  </section>
+  <!-- COURSE セクション（about-gallery から 80px 空ける） -->
+  <section id="course" class="course-section">
+    <div class="container">
+      <h2 class="course-title">COURSE</h2>
+      <p class="course-lead">未経験からでもスタートができるよう、カリキュラムは多くの専門家や<br>
+        現役チーズ職人のアドバイスのもと、作られました。</p>
+    </div>
+  </section>
+        <!-- 追加: 左に画像、右に同じ高さのテキストエリア -->
+      <div class="about-feature_1">
+        <div class="feature-image_1">
+          <img src="img/course_01.jpg" alt="実地研修の様子_1">
+        </div>
+        <div class="feature-text_1" aria-label="実地研修の画像説明_1">
+          <h3 class="feature-title_1">本格的な農園を使った実地研修</h3>
+          <div class="feature-desc">
+            <p>チーズアカデミーでは、本格的な農園を使った実地研修を<br>
+            行うことができます。プロとして活躍するチーズ職人も<br>
+            使用するような、広大で環境も整った農園を余すところ<br>
+            なく使い、卒業時には本格的なチーズを自分の力で作れる<br>
+            実践力の養成を目指します。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-feature_2">
+        <div class="feature-text_2" aria-label="実地研修の画像説明_2">
+        <div class="feature-desc">
+        <h3 class="feature-title_2">必要な知識もしっかりと取得</h3>
+            <p>チーズ作りには、しっかりとした食に関する知識が<br>
+            欠かせません。チーズアカデミーでは、一流講師陣による、<br>
+            チーズ作りに必要ないろはを余すところなく学べます。<br>
+            チーズそのものでなく、栄養学全般を学ぶことも<br>
+           可能ですので、チーズ以外への展開も夢ではないでしょう。<br>
+           </p>
+        </div>
+      </div>
+      <div class="feature-image_2">
+        <img src="img/course_02.jpg" alt="実地研修の様子_2">
+      </div>
+      </div>
+
+      <div class="about-feature_1">
+        <div class="feature-image_1">
+          <img src="img/course_03.jpg" alt="実地研修の様子_3">
+        </div>
+        <div class="feature-text_1" aria-label="実地研修の画像説明_3">
+          <h3 class="feature-title_1">卒業制作はティスティング審査あり</h3>
+          <div class="feature-desc">
+            <p>チーズアカデミーでは最後の2ヶ月間で卒業制作を実施。<br>
+            卒業制作として、チーズ作りを実際に行います。卒業後、<br>
+            一般参加によるティスティング審査があるため、作り手の<br>
+            目線だけでなく、消費者の目線から、卒業制作作品としての<br>
+            チーズを、しっかりと評価いただくことができます。</p>
+          </div>
+        </div>
+      </div>
+  <!-- NEWSセクション（ABOUTと同じ色、リンクバーのNEWSから遷移可） -->
+  <section id="news" class="news-section">
+    <div class="container">
+      <h2 class="news-title">NEWS</h2>
+
+      <div class="news-cards">
+        <!-- ニュースカード（左） -->
+        <div class="news-card">
+          <img class="news_img" src="img/news_img.jpg" alt="news 01">
+          <p class="news-date">2016/11/18</p>
+          <div class="news-desc">
+            チーズアカデミー卒業生のコスゲさんによる<br>
+            チーズだけをふんだんに使用した話題のピザ屋<br>
+            「Kosuge&nbsp;Pizza」が渋谷でオープンしました！
+          </div>
+        </div>
+
+        <!-- ニュースカード（中央） -->
+        <div class="news-card">
+          <img class="news_img" src="img/news_img.jpg" alt="news 01">
+          <p class="news-date">2016/11/18</p>
+          <div class="news-desc">
+            チーズアカデミー卒業生のコスゲさんによる<br>
+            チーズだけをふんだんに使用した話題のピザ屋<br>
+            「Kosuge&nbsp;Pizza」が渋谷でオープンしました！
+          </div>
+        </div>
+
+        <!-- ニュースカード（右） -->
+        <div class="news-card">
+          <img class="news_img" src="img/news_img.jpg" alt="news 01">
+          <p class="news-date">2016/11/18</p>
+          <div class="news-desc">
+            チーズアカデミー卒業生のコスゲさんによる<br>
+            チーズだけをふんだんに使用した話題のピザ屋<br>
+            「Kosuge&nbsp;Pizza」が渋谷でオープンしました！
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+        <div class="more">
+        <p class="btn-more" role="button">More</p>
+      </div>
+
+  <section id="access" class="access-section" aria-label="アクセス情報セクション">
+    <div class="container">
+      <h2 class="access-title">Access</h2>
+      <h3 class="access-subtitle">会社情報</h3>
+      <!-- 埋め込み地図（東京都港区北青山3-5-6 青朋ビル2F） -->
+      <div class="access-map" aria-hidden="false">
+        <script type="text/javascript" src="https://map.yahoo.co.jp/embedmap/V3/?lon=139.71383&lat=35.66756&zoom=16&cond=action:place;maptype:basic;lon:139.71383;lat:35.66756&width=1540&height=240"></script>
+      </div>
+      <div class="access-info" role="group" aria-label="アクセス詳細">
+        <div class ="access-info-title">
+          <p>学校名</p>
+          <p>事業所所在地</p>
+          <p>TEL</p>
+          <p>FAX</p>
+          <p>MAIL</p>
+        </div>
+        <div class="access-info-detail">
+          <p>チーズアカデミーTOKYO</p>
+          <p>〒107-0061 東京都港区北青山3-5-6 青朋ビル2F</p>
+          <p>03-5413-5045</p>
+          <p>03-5413-5046</p>
+          <p><a href="mailto:dummy@cheeseacademy.tokyo">dummy@cheeseacademy.tokyo</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT セクション（about-gallery から 80px 空ける） -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="contact-title">CONTACT</h2>
+      <p class="contact-lead">説明会お申し込み・お問い合わせ</p>
+       <p class="contact-text_1">ぜひ1度、足を運んでみませんか。説明会は随時開催中。<br>
+       その他、お問い合わせもお気軽にどうぞ。お待ちしております。</p>
+      <p class="contact-text_2">※チーズアカデミーは実際には存在しません<br>
+      間違っても問い合わせしないようお願いいたします。</p>
+      <div class="contact-answer-form">
+        <form action="#" method="post" class="contact-form">
+          <table class="contact-table" role="presentation">
+            <tbody>
+              <tr class="form-row form-row-name">
+                <td class="label"><label for="name">名前</label></td>
+                <td class="control"><input type="text" id="name" name="name" required></td>
+              </tr>
+              <tr class="form-row form-row-name-kana">
+                <td class="label"><label for="name_kana">カナ</label></td>
+                <td class="control"><input type="text" id="name_kana" name="name_kana" required></td>
+              </tr>
+              <tr class="form-row form-row-email">
+                <td class="label"><label for="email">メールアドレス</label></td>
+                <td class="control"><input type="email" id="email" name="email" required></td>
+              </tr>
+              <tr class="form-row form-row-reason-choice">
+                <td class="label"><label for="reason_choice">チーズアカデミーを<br>知ったきっかけ</label></td>
+                <td class="control">
+                  <select id="reason_choice" name="reason_choice" required>
+                    <option value="" disabled selected>選択してください</option>
+                    <option value="search_engine">google検索</option>
+                    <option value="sns">SNS</option>
+                    <option value="Introduce">紹介</option>
+                    <option value="etc_1">たまたま通りかかった</option>
+                    <option value="other">その他</option>
+                  </select>
+                </td>
+              </tr>
+              <tr class="form-row form-row-reason-apply">
+                <td class="label"><label for="reason_apply" class="reason_apply">志望動機</label></td>
+                <td class="control">
+                  <div class="checkbox-group" id="reason_apply">
+                    <label><input type="checkbox" name="reason_apply[]" value="start_business"> 起業したい</label>
+                    <label><input type="checkbox" name="reason_apply[]" value="change_job"> チーズ系企業に就職・転職したい</label>
+                    <label><input type="checkbox" name="reason_apply[]" value="challenge_job"> チーズとかかわる仕事をしており、仕事に生かしたい</label>
+                    <label><input type="checkbox" name="reason_apply[]" value="study"> チーズの教養を身につけたい</label>
+                  </div>
+                </td>
+              </tr>
+              <tr class="form-row form-row-form-message">
+                <td class="label"><label for="message">詳細</label></td>
+                <td class="control"><textarea id="message" name="message" rows="4" required></textarea></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="form-submit">
+            <div></div>
+            <input type="submit" value="送信">
+          </div>
+        </form>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">copyrights 2016 Cheeese Academy Tokyo All RIghts Reserved.</p>
+    </div>
+
+  <!-- ここから上にコードを書く -->
+  <!-- この中に記述していく -->
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <div class="stalker" id="js-stalker"></div>
+  <!-- stalker 画像を選択して差し替える UI -->
+  <div class="stalker-control" aria-hidden="false">
+    <label class="stalker-control-btn" for="stalkerImageInput">stalker 画像を選択</label>
+    <input id="stalkerImageInput" type="file" accept="image/*" />
+    <button id="stalkerReset" type="button">リセット</button>
+  </div>
+</body>
+
+</html>
